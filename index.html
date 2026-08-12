@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAÇADORA — Atlética de Medicina UECE Crateús</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0a08;
+    --black-soft:#151310;
+    --orange:#ff5a1f;
+    --orange-deep:#c73e0a;
+    --white:#f6f3ea;
+    --line: rgba(246,243,234,0.14);
+    --line-strong: rgba(246,243,234,0.35);
+    --display: 'Big Shoulders Display', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --body: 'Inter', sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:var(--body);
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--orange);color:var(--black);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  :focus-visible{outline:2px solid var(--orange);outline-offset:3px;}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- reticle decoration ---------- */
+  .reticle{
+    position:fixed;top:0;left:0;width:100%;height:100%;
+    pointer-events:none;z-index:5;
+  }
+  .reticle span{position:absolute;background:var(--line);}
+  .reticle .h{width:100%;height:1px;top:50%;}
+  .reticle .v{height:100%;width:1px;left:50%;}
+  .corner{position:fixed;width:22px;height:22px;border-color:var(--orange);z-index:50;pointer-events:none;opacity:.85;}
+  .corner.tl{top:18px;left:18px;border-top:2px solid;border-left:2px solid;}
+  .corner.tr{top:18px;right:18px;border-top:2px solid;border-right:2px solid;}
+  .corner.bl{bottom:18px;left:18px;border-bottom:2px solid;border-left:2px solid;}
+  .corner.br{bottom:18px;right:18px;border-bottom:2px solid;border-right:2px solid;}
+
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(11,10,8,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{
+    font-family:var(--display);font-weight:800;font-size:26px;
+    letter-spacing:0.02em;display:flex;align-items:center;gap:10px;
+  }
+  .logo .dot{width:8px;height:8px;background:var(--orange);border-radius:50%;}
+  .navlinks{display:flex;gap:36px;font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;}
+  .navlinks a{opacity:.75;transition:opacity .2s, color .2s;position:relative;}
+  .navlinks a:hover{opacity:1;color:var(--orange);}
+  .cart-btn{
+    display:flex;align-items:center;gap:8px;font-family:var(--mono);
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    border:1px solid var(--line-strong);padding:9px 16px;background:transparent;color:var(--white);
+    transition:.2s;
+  }
+  .cart-btn:hover{border-color:var(--orange);color:var(--orange);}
+  .cart-count{background:var(--orange);color:var(--black);border-radius:50%;
+    width:18px;height:18px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:92vh;display:flex;flex-direction:column;
+    justify-content:center;padding:120px 0 60px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--orange);display:flex;align-items:center;gap:12px;margin-bottom:28px;
+  }
+  .eyebrow::before{content:'';width:34px;height:1px;background:var(--orange);}
+  h1.hero-title{
+    font-family:var(--display);font-weight:900;
+    font-size:clamp(64px,13vw,180px);line-height:0.86;letter-spacing:-0.01em;
+    text-transform:uppercase;
+  }
+  h1.hero-title .outline{
+    -webkit-text-stroke:2px var(--white);color:transparent;
+  }
+  .hero-sub{
+    max-width:520px;margin-top:34px;font-size:17px;line-height:1.6;color:rgba(246,243,234,0.72);
+  }
+  .hero-meta{
+    display:flex;gap:48px;margin-top:56px;font-family:var(--mono);font-size:12px;
+    text-transform:uppercase;letter-spacing:.1em;
+  }
+  .hero-meta div span{display:block;color:rgba(246,243,234,0.5);margin-bottom:6px;font-size:10px;}
+  .hero-meta div strong{font-size:14px;color:var(--white);font-weight:500;}
+  .scroll-cue{
+    position:absolute;right:32px;bottom:40px;font-family:var(--mono);font-size:11px;
+    writing-mode:vertical-rl;letter-spacing:.15em;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;color:rgba(246,243,234,0.5);
+  }
+  .scroll-cue::after{content:'';width:1px;height:60px;background:linear-gradient(var(--orange), transparent);}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    background:var(--orange);color:var(--black);overflow:hidden;
+    border-top:1px solid var(--black);border-bottom:1px solid var(--black);
+  }
+  .marquee-track{
+    display:flex;white-space:nowrap;animation:scroll 28s linear infinite;
+    font-family:var(--display);font-weight:800;font-size:20px;text-transform:uppercase;
+    padding:14px 0;letter-spacing:.02em;
+  }
+  .marquee-track span{padding:0 26px;display:flex;align-items:center;gap:26px;}
+  .marquee-track span::after{content:'✦';font-size:14px;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion:reduce){.marquee-track{animation:none;}}
+
+  /* ---------- section headers ---------- */
+  .section{padding:120px 0;}
+  .section-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:56px;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:28px;
+  }
+  .section-head h2{
+    font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,64px);
+    text-transform:uppercase;letter-spacing:-0.01em;line-height:0.95;
+  }
+  .section-num{font-family:var(--mono);font-size:12px;color:var(--orange);letter-spacing:.15em;}
+
+  /* ---------- filters ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:48px;}
+  .filter-btn{
+    background:transparent;border:1px solid var(--line-strong);color:var(--white);
+    padding:10px 20px;font-family:var(--mono);font-size:12px;text-transform:uppercase;
+    letter-spacing:.08em;transition:.2s;
+  }
+  .filter-btn:hover{border-color:var(--orange);color:var(--orange);}
+  .filter-btn.active{background:var(--orange);border-color:var(--orange);color:var(--black);font-weight:600;}
+
+  /* ---------- product grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(260px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .card{
+    background:var(--black);position:relative;display:flex;flex-direction:column;
+    transition:.25s;
+  }
+  .card-visual{
+    aspect-ratio:4/5;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card-visual svg{width:56%;height:56%;transition:transform .4s ease;}
+  .card:hover .card-visual svg{transform:scale(1.08) translateY(-4px);}
+  .card-tag{
+    position:absolute;top:14px;left:14px;font-family:var(--mono);font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;color:rgba(246,243,234,0.55);
+  }
+  .card-index{
+    position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:10px;
+    color:rgba(246,243,234,0.35);
+  }
+  .card-body{
+    padding:20px 20px 22px;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;gap:14px;flex:1;
+  }
+  .card-name{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em;}
+  .card-row{display:flex;justify-content:space-between;align-items:center;}
+  .card-price{font-family:var(--mono);font-size:15px;color:var(--orange);}
+  .reserve-btn{
+    background:transparent;border:1px solid var(--line-strong);color:var(--white);
+    padding:10px 14px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+    text-transform:uppercase;transition:.2s;
+  }
+  .reserve-btn:hover{background:var(--orange);border-color:var(--orange);color:var(--black);}
+
+  /* ---------- manifest ---------- */
+  .manifest{
+    background:var(--black-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .manifest-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:start;}
+  .manifest-label{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);}
+  .manifest-text{
+    font-family:var(--display);font-weight:700;font-size:clamp(28px,3.4vw,44px);
+    line-height:1.18;text-transform:uppercase;letter-spacing:-0.005em;
+  }
+  .manifest-text em{font-style:normal;color:var(--orange);}
+  .manifest-foot{margin-top:28px;color:rgba(246,243,234,0.6);font-size:15px;line-height:1.7;max-width:480px;}
+
+  /* ---------- stats strip ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);}
+  .stat{padding:44px 32px;border-left:1px solid var(--line);}
+  .stat:first-child{border-left:none;}
+  .stat b{display:block;font-family:var(--display);font-size:44px;font-weight:800;color:var(--orange);}
+  .stat span{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:rgba(246,243,234,0.55);}
+
+  /* ---------- contact ---------- */
+  .contact{text-align:center;padding:140px 0;}
+  .contact h2{
+    font-family:var(--display);font-weight:900;font-size:clamp(42px,8vw,110px);
+    text-transform:uppercase;line-height:0.9;letter-spacing:-.01em;
+  }
+  .contact p{margin:24px auto 40px;max-width:460px;color:rgba(246,243,234,0.65);font-size:16px;}
+  .contact-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--orange);color:var(--black);border:1px solid var(--orange);
+    padding:16px 34px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;
+    text-transform:uppercase;font-weight:600;transition:.2s;
+  }
+  .btn-primary:hover{background:transparent;color:var(--orange);}
+  .btn-ghost{
+    background:transparent;color:var(--white);border:1px solid var(--line-strong);
+    padding:16px 34px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;transition:.2s;
+  }
+  .btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:36px 0;}
+  .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .foot-row p{font-family:var(--mono);font-size:11px;color:rgba(246,243,234,0.45);letter-spacing:.05em;}
+  .foot-links{display:flex;gap:22px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;}
+  .foot-links a{opacity:.6;transition:.2s;}
+  .foot-links a:hover{opacity:1;color:var(--orange);}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--orange);color:var(--black);padding:14px 26px;font-family:var(--mono);
+    font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    opacity:0;pointer-events:none;transition:.3s;z-index:60;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .manifest-grid{grid-template-columns:1fr;gap:32px;}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(3){border-left:none;}
+    .hero-meta{flex-wrap:wrap;gap:28px;}
+    .scroll-cue{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo"><span class="dot"></span>CAÇADORA</div>
+      <div class="navlinks">
+        <a href="#colecao">Coleção</a>
+        <a href="#manifesto">Manifesto</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <button class="cart-btn" id="cartBtn">Lista <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Atlética de Medicina · UECE Crateús</div>
+    <h1 class="hero-title">CAÇA<span class="outline">DORA</span></h1>
+    <p class="hero-sub">Nenhuma peça sai por acaso. Cada camisa, cada moletom, cada boné carrega a marca de quem entra em quadra pra representar a medicina de Crateús. Essa é a coleção oficial.</p>
+    <div class="hero-meta">
+      <div><span>Coleção</span><strong>2026.2</strong></div>
+      <div><span>Peças</span><strong id="metaCount">08</strong></div>
+      <div><span>Entrega</span><strong>Crateús / CE</strong></div>
+    </div>
+  </div>
+  <div class="scroll-cue">Role para a caçada ↓</div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<section class="section" id="colecao">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>A coleção</h2>
+      <div class="section-num">// 08 peças em estoque</div>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="manifest" id="manifesto">
+  <div class="wrap section">
+    <div class="manifest-grid">
+      <div>
+        <div class="manifest-label">Manifesto</div>
+      </div>
+      <div>
+        <p class="manifest-text">A gente não veste time. <em>A gente veste postura.</em> Caçadora nasceu pra unir quem estuda medicina em Crateús debaixo de uma marca só — dentro e fora de quadra.</p>
+        <p class="manifest-foot">Toda peça é pensada pelos próprios alunos, produzida em pequenos lotes e vendida direto pra atlética. Ao comprar, você financia competições, uniformes de time e a estrutura que a Caçadora leva pra representar a UECE Crateús.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stats wrap">
+    <div class="stat"><b>+300</b><span>Atletas ativos</span></div>
+    <div class="stat"><b>07</b><span>Modalidades</span></div>
+    <div class="stat"><b>04</b><span>Anos de história</span></div>
+    <div class="stat"><b>100%</b><span>Renda pra atlética</span></div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2>Entra na<br>caçada.</h2>
+    <p>Reserve suas peças e finalize o pedido direto com a diretoria da Caçadora pelo WhatsApp ou Instagram.</p>
+    <div class="contact-actions">
+      <a class="btn-primary" href="https://wa.me/5588900000000" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn-ghost" href="https://instagram.com" target="_blank" rel="noopener">@cacadora.uece</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <p>© 2026 CAÇADORA — ATLÉTICA DE MEDICINA UECE CRATEÚS</p>
+    <div class="foot-links">
+      <a href="#colecao">Coleção</a>
+      <a href="#manifesto">Manifesto</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Adicionado à lista</div>
+
+<script>
+  // ---------- product data (edite aqui) ----------
+  const products = [
+    { name:"Camiseta Caçada", cat:"vestuario", price:"79,90", icon:"tshirt" },
+    { name:"Moletom Presa",   cat:"vestuario", price:"159,90", icon:"hoodie" },
+    { name:"Regata de Treino",cat:"treino",    price:"69,90", icon:"tank" },
+    { name:"Corta-Vento",     cat:"vestuario", price:"189,90", icon:"jacket" },
+    { name:"Boné Reticle",    cat:"acessorios",price:"59,90", icon:"cap" },
+    { name:"Bucket Hat",      cat:"acessorios",price:"54,90", icon:"bucket" },
+    { name:"Squeeze Caçadora",cat:"acessorios",price:"39,90", icon:"bottle" },
+    { name:"Short de Treino", cat:"treino",    price:"64,90", icon:"shorts" },
+  ];
+
+  const icons = {
+    tshirt: `<path d="M30 22 L42 14 L58 14 L70 22 L88 34 L76 48 L66 40 L66 88 L34 88 L34 40 L24 48 L12 34 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`,
+    hoodie: `<path d="M30 30 L38 16 L50 24 L62 16 L70 30 L86 40 L76 54 L68 46 L68 90 L32 90 L32 46 L24 54 L14 40 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M38 16 C45 30 55 30 62 16" fill="none" stroke="currentColor" stroke-width="2.5"/>`,
+    tank:   `<path d="M36 18 L40 30 L38 88 L62 88 L60 30 L64 18 L54 26 L46 26 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`,
+    jacket: `<path d="M30 24 L42 14 L50 20 L58 14 L70 24 L88 36 L76 50 L66 42 L66 90 L34 90 L34 42 L24 50 L12 36 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="50" y1="22" x2="50" y2="88" stroke="currentColor" stroke-width="2" stroke-dasharray="3 4"/>`,
+    cap:    `<path d="M20 52 C20 32 34 20 50 20 C66 20 80 32 80 52" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 52 L50 52 L50 62 L14 62 C10 62 9 55 18 52 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="50" y1="20" x2="50" y2="52" stroke="currentColor" stroke-width="1.5"/>`,
+    bucket: `<path d="M32 46 C32 30 40 20 50 20 C60 20 68 30 68 46" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 46 L82 46 L74 60 L26 60 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`,
+    bottle: `<path d="M40 16 L60 16 L60 26 L66 34 L66 82 C66 88 60 90 50 90 C40 90 34 88 34 82 L34 34 L40 26 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="38" y1="46" x2="62" y2="46" stroke="currentColor" stroke-width="1.5"/><line x1="38" y1="58" x2="62" y2="58" stroke="currentColor" stroke-width="1.5"/>`,
+    shorts: `<path d="M24 20 L76 20 L78 60 L60 60 L58 88 L50 88 L50 60 L42 88 L34 88 L32 60 L22 60 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`,
+  };
+
+  const catLabels = { todos:"Todos", vestuario:"Vestuário", treino:"Treino", acessorios:"Acessórios" };
+  let activeCat = "todos";
+  let cart = 0;
+
+  function renderFilters(){
+    const el = document.getElementById('filters');
+    el.innerHTML = Object.keys(catLabels).map(c =>
+      `<button class="filter-btn ${c===activeCat?'active':''}" data-cat="${c}">${catLabels[c]}</button>`
+    ).join('');
+    el.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        activeCat = btn.dataset.cat;
+        renderFilters();
+        renderGrid();
+      });
+    });
+  }
+
+  function renderGrid(){
+    const el = document.getElementById('grid');
+    const list = products.filter(p => activeCat==='todos' || p.cat===activeCat);
+    el.innerHTML = list.map((p, i) => `
+      <div class="card">
+        <div class="card-visual">
+          <span class="card-tag">${catLabels[p.cat]}</span>
+          <span class="card-index">${String(i+1).padStart(2,'0')}</span>
+          <svg viewBox="0 0 100 100" color="${p.cat==='acessorios' ? 'var(--orange)' : 'var(--white)'}">${icons[p.icon]}</svg>
+        </div>
+        <div class="card-body">
+          <div class="card-name">${p.name}</div>
+          <div class="card-row">
+            <span class="card-price">R$ ${p.price}</span>
+            <button class="reserve-btn" data-name="${p.name}">Reservar</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    el.querySelectorAll('.reserve-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        cart++;
+        document.getElementById('cartCount').textContent = cart;
+        showToast(`${btn.dataset.name} — adicionado à lista`);
+      });
+    });
+  }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+  }
+
+  function renderMarquee(){
+    const words = ["COLEÇÃO 2026.2","CAÇADORA","UECE CRATEÚS","ATLÉTICA DE MEDICINA","VISTA A CAÇA"];
+    const track = document.getElementById('marqueeTrack');
+    const seq = words.map(w=>`<span>${w}</span>`).join('');
+    track.innerHTML = seq + seq;
+  }
+
+  document.getElementById('metaCount').textContent = String(products.length).padStart(2,'0');
+  renderFilters();
+  renderGrid();
+  renderMarquee();
+</script>
+
+</body>
+</html>
