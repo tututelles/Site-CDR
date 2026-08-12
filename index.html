@@ -248,6 +248,20 @@
     .hero-meta{flex-wrap:wrap;gap:28px;}
     .scroll-cue{display:none;}
   }
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:70px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;padding-bottom:56px;}
+  .foot-col b{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:16px;}
+  .foot-col a, .foot-col p{display:block;font-size:14px;color:rgba(246,243,234,0.65);margin-bottom:8px;}
+  .foot-col a:hover{color:var(--orange);}
+  .foot-logo{font-family:var(--display);font-weight:800;font-size:24px;margin-bottom:14px;}
+  .foot-desc{font-size:14px;color:rgba(246,243,234,0.5);max-width:280px;line-height:1.6;}
+  .newsletter-form{display:flex;border-bottom:1px solid var(--line-strong);margin-top:10px;padding-bottom:10px;}
+  .newsletter-form input{background:transparent;border:none;color:var(--white);font-family:var(--mono);font-size:13px;flex:1;outline:none;}
+  .newsletter-form button{background:none;border:none;color:var(--orange);font-family:var(--mono);font-size:13px;text-transform:uppercase;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:26px;}
+  .foot-bottom p{font-family:var(--mono);font-size:11px;color:rgba(246,243,234,0.4);letter-spacing:.05em;}
+  @media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
@@ -313,10 +327,9 @@
     </div>
   </div>
   <div class="stats wrap">
-    <div class="stat"><b>+300</b><span>Atletas ativos</span></div>
+    <div class="stat"><b>+100</b><span>Associados</span></div>
     <div class="stat"><b>07</b><span>Modalidades</span></div>
-    <div class="stat"><b>04</b><span>Anos de história</span></div>
-    <div class="stat"><b>100%</b><span>Renda pra atlética</span></div>
+    <div class="stat"><b>03</b><span>Anos de história</span></div>
   </div>
 </section>
 
@@ -331,7 +344,7 @@
   </div>
 </section>
 
-<footer>
+<!--<footer>
   <div class="wrap foot-row">
     <p>© 2026 CAÇADORA — ATLÉTICA DE MEDICINA UECE CRATEÚS</p>
     <div class="foot-links">
@@ -341,7 +354,39 @@
     </div>
   </div>
 </footer>
-
+-->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <div class="foot-logo"><span style="color:var(--orange)">●</span> CAÇADORA</div>
+        <p class="foot-desc">Atlética de Medicina da UECE Crateús. Identidade, competição e coleção oficial — tudo em um lugar só.</p>
+      </div>
+      <div class="foot-col">
+        <b>Sede/</b>
+        <p>Crateús — Ceará</p>
+        <p>UECE — Campus Crateús</p>
+      </div>
+      <div class="foot-col">
+        <b>Redes/</b>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5588900000000" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="foot-col">
+        <b>Newsletter/</b>
+        <p style="margin-bottom:4px;">Novidades da coleção, direto no seu e-mail.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="seu@email.com" aria-label="E-mail para newsletter">
+          <button type="button" id="newsBtn">Enviar →</button>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2026 CAÇADORA — ATLÉTICA DE MEDICINA UECE CRATEÚS</p>
+      <p>SITE CONCEITO — EDITE LIVREMENTE</p>
+    </div>
+  </div>
+</footer>
 <div class="toast" id="toast">Adicionado à lista</div>
 
 <script>
