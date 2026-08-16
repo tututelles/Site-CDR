@@ -32,8 +32,9 @@
   .bar{
     display:flex;
     align-items:center;
+    background-color: rgba(255, 102, 0, 0.75) ;
     justify-content:space-between;
-    padding:26px clamp(24px,4vw,56px) 0;
+    padding:26px clamp(24px,4vw,56px) 20px;
     flex-shrink:0;
   }
   .mark{
@@ -97,8 +98,9 @@
     width:100%;
     max-width:420px;
     aspect-ratio:4/5;
-    overflow:hidden;
-    background:#f2f0eb;
+    overflow:visible;
+    /*background:#f2f0eb; */
+    background: #ffffff;
   }
 
   .slide-img{
@@ -106,7 +108,7 @@
     inset:0;
     width:100%;
     height:100%;
-    object-fit:cover;
+    object-fit:scale-down;
     opacity:0;
     transition:opacity .5s ease;
   }
@@ -177,7 +179,7 @@
     overflow:hidden;
   }
   .thumb img{
-    width:100%;height:100%;object-fit:cover;display:block;
+    width:100%;height:100%;object-fit:scale-down;display:block;
     opacity:0.35;
     filter:grayscale(1);
     transition:opacity .2s ease, filter .2s ease;
@@ -243,11 +245,13 @@
 /* Troque "img" pelo caminho real da foto (ex: images/01.jpg).
    Sem a imagem, o quadro fica em cinza claro — o site continua funcionando. */
 const items = [
-  { img:"images/01.png", eyebrow:"Lançamento", title:"Camiseta Over Caçadora"},
-  { img:"images/02.jpg", eyebrow:"Inverno", title:"Moletom Caçadora"},
-  { img:"images/03.jpg", eyebrow:"Performance", title:"Regata de Jogo"},
-  { img:"images/04.jpg", eyebrow:"Acessório", title:"Boné Trucker"},
-  { img:"images/05.jpg", eyebrow:"Cápsula", title:"Corta-Vento Oficial"}
+  { img:"images/02.png", eyebrow:"Coleção dos campeões", title:"Camiseta Over Caçadora"},
+  { img:"images/03.png", eyebrow:"Coleção dos campeões", title:"Boné CDR"},
+  { img:"images/04.png", eyebrow:"Coleção dos campeões", title:"Tube top preto"},
+  { img:"images/05.png", eyebrow:"Coleção dos campeões", title:"Tube top branco"},
+  { img:"images/06.png", eyebrow:"Coleção dos campeões", title:"Camiseta Over Caçadora"},
+  { img:"images/07.png", eyebrow:"Coleção dos campeões", title:"Short doll "},
+  { img:"images/08.png", eyebrow:"Coleção dos campeões", title:"Body"},
 ];
 
 const frame = document.getElementById('frame');
