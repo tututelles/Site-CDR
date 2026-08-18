@@ -375,7 +375,7 @@ const collections = [
   {
     name: "Coleção dos Campeões",
     eyebrow: "Coleção 01",
-    desc: "A coleção que marcou o título da Caçadora — peças em edição limitada, pensadas pra quem esteve na arquibancada e na quadra.",
+    desc: "A coleção que marcou o título da Caçadora no VI INTERCE",
     items: [
       { img:"images/02.png", title:"Camiseta Over Caçadora" },
       { img:"images/03.png", title:"Boné CDR" },
@@ -387,7 +387,7 @@ const collections = [
     ]
   },
   {
-    name: "Coleção Editorial",
+    name: "Coleção Tradicional",
     eyebrow: "Coleção 02",
     desc: "Estética utilitária, cortes retos e paleta neutra — a linha do dia a dia fora de quadra.",
     items: [
@@ -398,7 +398,7 @@ const collections = [
     ]
   },
   {
-    name: "Coleção Base",
+    name: "Coleção INTERMED X",
     eyebrow: "Coleção 03",
     desc: "O essencial da Atlética: peças coringa em algodão pesado, feitas pra durar temporadas.",
     items: [
@@ -428,7 +428,7 @@ collections.forEach((col, ci) => {
   section.dataset.index = ci;
 
   section.innerHTML = `
-    <div class="ghost">${String(ci+1).padStart(2,'0')}</div>
+    
     <main class="spread">
       <div class="text-col">
         <div class="eyebrow">${col.eyebrow}</div>
